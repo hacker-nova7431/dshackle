@@ -9,7 +9,6 @@ defaultOptions:
 
 upstreams:
   - id: remote
-    provider: dshackle
     connection:
       grpc:
         host: "10.2.0.15"
