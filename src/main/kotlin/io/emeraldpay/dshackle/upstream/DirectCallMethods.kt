@@ -17,26 +17,30 @@ package io.emeraldpay.dshackle.upstream
 
 import io.emeraldpay.dshackle.quorum.AlwaysQuorum
 import io.emeraldpay.dshackle.quorum.CallQuorum
+import java.util.*
 
-class DirectCallMethods : CallMethods {
+class DirectCallMethods(private val methods: Set<String>) : CallMethods {
+
+    constructor(): this(emptySet())
+    constructor(methods: Collection<String>): this(methods.toSet())
 
     override fun getQuorumFor(method: String): CallQuorum {
         return AlwaysQuorum()
     }
 
     override fun isAllowed(method: String): Boolean {
-        return true
+        return methods.contains(method)
     }
 
     override fun getSupportedMethods(): Set<String> {
-        return emptySet()
+        return methods
     }
 
     override fun isHardcoded(method: String): Boolean {
         return false
     }
 
-    override fun hardcoded(method: String): Any {
+    override fun executeHardcoded(method: String): Any {
         return "unsupported"
     }
 }
