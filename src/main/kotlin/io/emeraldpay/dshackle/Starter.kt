@@ -15,19 +15,19 @@
  */
 package io.emeraldpay.dshackle
 
-import org.springframework.beans.factory.config.YamlPropertiesFactoryBean
+import org.slf4j.LoggerFactory
 import org.springframework.boot.SpringApplication
 import org.springframework.boot.autoconfigure.SpringBootApplication
-import org.springframework.boot.env.YamlPropertySourceLoader
 import org.springframework.context.annotation.Import
-import org.springframework.context.annotation.PropertySource
 
 @SpringBootApplication(scanBasePackages = [ "io.emeraldpay.dshackle" ])
-@PropertySource("file:./dshackle.yaml", ignoreResourceNotFound = true, factory = YamlPropertySourceFactory::class)
 @Import(Config::class)
 open class Starter
 
+private val log = LoggerFactory.getLogger(Starter::class.java)
+
 fun main(args: Array<String>) {
     val app = SpringApplication(Starter::class.java)
+    app.setEnvironment(DshackleEnvironment())
     app.run(*args)
 }
