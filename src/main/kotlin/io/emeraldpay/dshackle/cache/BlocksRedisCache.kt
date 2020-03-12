@@ -46,7 +46,7 @@ class BlocksRedisCache(
             return Mono.empty()
         }
         return Mono.just(block)
-                .flatMap {
+                .flatMap { block ->
                     val data = objectMapper.writeValueAsString(block)
                     //default caching time is age of the block, i.e. block create hour ago
                     //keep for hour, but block create 10 seconds ago cache for 10 seconds, as it
