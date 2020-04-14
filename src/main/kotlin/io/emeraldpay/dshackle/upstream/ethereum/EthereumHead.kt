@@ -20,5 +20,5 @@ import io.infinitape.etherjar.domain.TransactionId
 import io.infinitape.etherjar.rpc.json.BlockJson
 import io.infinitape.etherjar.rpc.json.TransactionRefJson
 
-interface EthereumHead: Head<BlockJson<TransactionRefJson>> {
+interface EthereumHead : Head {
 }

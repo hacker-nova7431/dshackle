@@ -15,14 +15,12 @@
  */
 package io.emeraldpay.dshackle.upstream.ethereum
 
-import io.infinitape.etherjar.domain.TransactionId
-import io.infinitape.etherjar.rpc.json.BlockJson
-import io.infinitape.etherjar.rpc.json.TransactionRefJson
+import io.emeraldpay.dshackle.data.BlockContainer
 import reactor.core.publisher.Flux
 
 class EmptyEthereumHead : EthereumHead {
 
-    override fun getFlux(): Flux<BlockJson<TransactionRefJson>> {
+    override fun getFlux(): Flux<BlockContainer> {
         return Flux.empty()
     }
 }
