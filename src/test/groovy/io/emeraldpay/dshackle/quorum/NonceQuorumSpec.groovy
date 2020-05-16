@@ -96,4 +96,36 @@ class NonceQuorumSpec extends Specification {
         q.isResolved()
         objectMapper.readValue(q.result, Object) == "0x11"
     }
+
+    def "Fail if too many errors"() {
+        setup:
+        def q = Spy(new NonceQuorum(objectMapper, 3))
+        def upstream1 = Stub(Upstream)
+        def upstream2 = Stub(Upstream)
+        def upstream3 = Stub(Upstream)
+
+        when:
+        q.init(Stub(Head))
+        then:
+        !q.isResolved()
+        !q.isFailed()
+
+        when:
+        q.record(new RpcException(1, "Internal"), upstream1)
+        then:
+        !q.isResolved()
+        !q.isFailed()
+
+        when:
+        q.record(new RpcException(1, "Internal"), upstream2)
+        then:
+        !q.isResolved()
+        !q.isFailed()
+
+        when:
+        q.record(new RpcException(1, "Internal"), upstream3)
+        then:
+        q.isFailed()
+        !q.isResolved()
+    }
 }

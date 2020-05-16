@@ -21,7 +21,7 @@ import io.emeraldpay.dshackle.upstream.rpcclient.JsonRpcRequest
 import io.emeraldpay.dshackle.upstream.rpcclient.JsonRpcResponse
 import org.reactivestreams.Publisher
 
-interface ApiSource : Publisher<Reader<JsonRpcRequest, JsonRpcResponse>> {
+interface ApiSource : Publisher<Upstream> {
 
     fun resolve()
     fun request(tries: Int)
