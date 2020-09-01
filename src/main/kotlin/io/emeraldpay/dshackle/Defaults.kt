@@ -23,5 +23,6 @@ class Defaults {
     companion object {
         val timeout: Duration = Duration.ofSeconds(60)
         val timeoutInternal: Duration = timeout.dividedBy(4)
+        val retryConnection: Duration = Duration.ofSeconds(10)
     }
 }
