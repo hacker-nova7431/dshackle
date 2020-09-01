@@ -33,16 +33,9 @@ class EthereumHeadLagObserver(
         private val log = LoggerFactory.getLogger(EthereumHeadLagObserver::class.java)
     }
 
-    override fun getCurrentBlocks(up: Upstream): Flux<BlockContainer> {
-        val head = up.getHead()
-        return head.getFlux().take(Duration.ofSeconds(1))
+    override fun forkDistance(top: BlockContainer, curr: BlockContainer): Long {
+        //TODO look for common ancestor? though it may be a corruption
+        return 6
     }
 
-    override fun extractDistance(top: BlockContainer, curr: BlockContainer): Long {
-        return when {
-            curr.height > top.height -> if (curr.difficulty >= top.difficulty) 0 else forkDistance(top, curr)
-            curr.height == top.height -> if (curr.difficulty == top.difficulty) 0 else forkDistance(top, curr)
-            else -> top.height - curr.height
-        }
-    }
 }
