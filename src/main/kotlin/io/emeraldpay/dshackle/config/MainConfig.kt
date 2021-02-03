@@ -23,5 +23,6 @@ class MainConfig {
     var proxy: ProxyConfig? = null
     var upstreams: UpstreamsConfig? = null
     var tokens: TokensConfig? = null
+    var monitoring: MonitoringConfig = MonitoringConfig.default()
 
 }
