@@ -27,6 +27,7 @@ import io.emeraldpay.dshackle.upstream.RequestPostprocessor
 import io.emeraldpay.dshackle.upstream.Selector
 import io.emeraldpay.dshackle.upstream.Upstream
 import io.emeraldpay.dshackle.upstream.ethereum.LocalCallRouter
+import io.emeraldpay.dshackle.upstream.forkchoice.MostWorkForkChoice
 import io.emeraldpay.dshackle.upstream.rpcclient.JsonRpcRequest
 import io.emeraldpay.dshackle.upstream.rpcclient.JsonRpcResponse
 import io.emeraldpay.grpc.Chain
@@ -84,7 +85,7 @@ open class BitcoinMultistream(
                 }
             }
         } else {
-            val newHead = MergedHead(upstreams.map { it.getHead() }).apply {
+            val newHead = MergedHead(upstreams.map { it.getHead() }, MostWorkForkChoice()).apply {
                 this.start()
             }
             val lagObserver = BitcoinHeadLagObserver(newHead, upstreams)
