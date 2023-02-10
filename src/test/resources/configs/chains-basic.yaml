@@ -1,7 +1,12 @@
 version: v1
 
-chains:
-  - name: eth
-    syncing-size: 10
-    lagging-size: 5
-
+chain-settings:
+  default:
+    lags:
+      syncing: 6
+      lagging: 1
+  chains:
+    - id: eth
+      lags:
+        syncing: 6
+        lagging: 1
