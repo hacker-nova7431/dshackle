@@ -10,12 +10,16 @@ import io.emeraldpay.dshackle.upstream.lowerbound.toHex
 import io.emeraldpay.dshackle.upstream.rpcclient.ListParams
 import reactor.core.publisher.Flux
 
-const val MAX_OFFSET = 20
-
 class EthereumLowerBoundTxDetector(
     private val upstream: Upstream,
 ) : LowerBoundDetector() {
-    private val recursiveLowerBound = RecursiveLowerBound(upstream, LowerBoundType.TX, setOf("No tx data"), lowerBounds)
+
+    companion object {
+        const val MAX_OFFSET = 20
+        private const val NO_TX_DATA = "No tx data"
+    }
+
+    private val recursiveLowerBound = RecursiveLowerBound(upstream, LowerBoundType.TX, setOf(NO_TX_DATA), lowerBounds)
 
     override fun period(): Long {
         return 3
@@ -32,7 +36,7 @@ class EthereumLowerBoundTxDetector(
                 )
                 .doOnNext {
                     if (it.hasResult() && (it.getResult().contentEquals("null".toByteArray()) || it.getResultAsProcessedString().substring(2).toLong(16) == 0L)) {
-                        throw IllegalStateException("No tx data")
+                        throw IllegalStateException(NO_TX_DATA)
                     }
                 }
         }
